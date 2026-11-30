@@ -271,5 +271,29 @@
   "koubo_jp_contest_405109": {
     "v": 1,
     "skip": "クイズが『写真が時間とともに変化する箇所の数』を数える映像クイズで、正確に答えられないため送らない"
+  },
+  "www_chance_com_present_detail_723099_": {
+    "v": 1,
+    "force": true,
+    "note": "大和ハウスグループ 2027年版カレンダー（各100名・計300名、11/30締切）。主催者の公式ページ daiwahouse.co.jp/ad/sponsor/calendar/ から応募フォームを特定。希望はA4版「Paper＆Pantry 365」。Instagramのキーワードは任意のため空欄",
+    "url": "https://letter.daiwahouse.co.jp/n/form/yqeb/xhdSvdXc4wUkzCvrL-JJe",
+    "set": {
+      "1eefa046-78b4-4bf5-83b3-3adf50a859cc-first": "{zip3}",
+      "1eefa046-78b4-4bf5-83b3-3adf50a859cc-second": "{zip4}",
+      "ee1b996d-2197-4416-834f-5abacba60ad6": "{pref}",
+      "d9ca115e-f17b-4703-85d4-7bda513971d8": "{city}",
+      "7208483c-ce19-421a-b4a9-916ae5ed2518": "{addr}",
+      "ebf2da32-df5f-420f-b84e-0775172e640a": "{bldg}",
+      "ef6d69a6-9e2e-4dcc-ab22-cb0122ab9918-first": "{tel1}",
+      "ef6d69a6-9e2e-4dcc-ab22-cb0122ab9918-second": "{tel2}",
+      "ef6d69a6-9e2e-4dcc-ab22-cb0122ab9918-third": "{tel3}",
+      "email": "{email}",
+      "#caa26ac6-2cbb-4067-9d13-f917ed29f6d3": "{gender}",
+      "#821540ac-a733-48e3-8ce6-e740cd7e7439": "{ageDecade}",
+      "#a73d7e3e-343f-4568-b466-8b00bf1603f9": "2",
+      "#e2ceed86-e899-4015-be88-07e45d85c658": "1",
+      "#6231eede-50ee-497f-9166-bf38b14fbb0c": "1",
+      "#6cf5515f-826b-458c-9086-4f0331a43bf9": "1"
+    }
   }
 }

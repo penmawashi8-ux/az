@@ -136,7 +136,8 @@ function rank(it) {
 }
 const targets = data.items
   .filter((it) => {
-    if (!it.webOpen || !it.entryUrl) return false
+    // Claude が主催者の応募フォームを直接調べて URL を指定した懸賞（チャンスイット等のリンクは使わない）も対象にする
+    if ((!it.webOpen || !it.entryUrl) && !(ANSWERS[it.id]?.url && ANSWERS[it.id]?.force)) return false
     const a = applied[it.id]
     if (!a) return true
     // 回答メモが追加・更新された懸賞は、送信済みでなければもう一度挑戦
