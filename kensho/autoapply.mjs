@@ -428,7 +428,8 @@ async function applyOne(it, reapply = false) {
           }
         }, UNFILLABLE.source)
         hasEmail = info.email
-        if (info.blank.length) return { status: 'skip', reason: `答えられない項目あり(${info.blank.slice(0, 3).join(',')})` }
+        // allowBlank: 任意の会員番号欄など、空欄のままでよいと Claude が確認した懸賞
+        if (info.blank.length && !ans?.allowBlank) return { status: 'skip', reason: `答えられない項目あり(${info.blank.slice(0, 3).join(',')})` }
       }
       if (r.missing.length) return { status: 'skip', reason: `必須項目が埋められない(${r.missing.slice(0, 3).join(',')})` }
       if (CONFIRM_ONLY && round === 0) {

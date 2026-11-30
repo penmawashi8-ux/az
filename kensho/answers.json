@@ -296,5 +296,22 @@
       "#6cf5515f-826b-458c-9086-4f0331a43bf9": "1"
     },
     "retryUnknown": true
+  },
+  "koubo_jp_contest_412569": {
+    "v": 1,
+    "allowBlank": true,
+    "note": "コンフォートホテル 無料宿泊プレゼント（A〜D）。会員番号はコンフォートメンバーズの人だけの任意欄なので空欄。希望はD 東京麹町東急REIホテル",
+    "url": "https://reg18.smp.ne.jp/regist/is?SMPFORM=mera-mclhtb-5d1254b0ea223f53f420b9572a4b6ad8",
+    "set": {
+      "f003816527": "{sei} {mei}",
+      "f003816528": "{gender}",
+      "f003816529": "{age}",
+      "f003816531": "{pref}{cityAddr}{bldg}",
+      "f003816533": "{email}",
+      "f003816533:cf": "{email}",
+      "f003822471": [
+        "【D】東京麹町東急REIホテル"
+      ]
+    }
   }
 }
