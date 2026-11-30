@@ -273,9 +273,9 @@
     "skip": "クイズが『写真が時間とともに変化する箇所の数』を数える映像クイズで、正確に答えられないため送らない"
   },
   "www_chance_com_present_detail_723099_": {
-    "v": 1,
+    "v": 2,
     "force": true,
-    "note": "大和ハウスグループ 2027年版カレンダー（各100名・計300名、11/30締切）。主催者の公式ページ daiwahouse.co.jp/ad/sponsor/calendar/ から応募フォームを特定。希望はA4版「Paper＆Pantry 365」。Instagramのキーワードは任意のため空欄",
+    "note": "大和ハウスグループ 2027年版カレンダー（各100名・計300名、11/30締切）。主催者の公式ページ daiwahouse.co.jp/ad/sponsor/calendar/ から応募フォームを特定。希望はA4版「Paper＆Pantry 365」。Instagramのキーワードは任意のため空欄。前回は確認画面の『内容を送信』ボタンを押せず未送信で止まったため再挑戦",
     "url": "https://letter.daiwahouse.co.jp/n/form/yqeb/xhdSvdXc4wUkzCvrL-JJe",
     "set": {
       "1eefa046-78b4-4bf5-83b3-3adf50a859cc-first": "{zip3}",
@@ -294,6 +294,7 @@
       "#e2ceed86-e899-4015-be88-07e45d85c658": "1",
       "#6231eede-50ee-497f-9166-bf38b14fbb0c": "1",
       "#6cf5515f-826b-458c-9086-4f0331a43bf9": "1"
-    }
+    },
+    "retryUnknown": true
   }
 }
