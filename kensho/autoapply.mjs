@@ -253,6 +253,7 @@ async function findForm(page, minInputs = 2) {
 /** 入力した文字欄を、人がキーボードで打つのと同じ方法で入れ直す（JSの仕組みで値を管理するフォームが、直接書き込んだ値を空扱いするため） */
 async function retype(frame) {
   const hs = await frame.$$('input[data-kensho-v]:not([type=checkbox]):not([type=radio]), textarea[data-kensho-v]').catch(() => [])
+  const before = await Promise.all(hs.map((h) => h.inputValue().catch(() => '')))
   for (const h of hs) {
     try {
       if (!(await h.isVisible())) continue
@@ -261,6 +262,14 @@ async function retype(frame) {
       await h.fill('', { timeout: 3000 })
       await h.fill(v, { timeout: 3000 })
       await h.evaluate((el) => el.dispatchEvent(((t) => { const e = document.createEvent('Event'); e.initEvent(t, true, true); return e })('blur')))
+    } catch {}
+  }
+  // フリガナ自動入力（名前の入力に合わせてフリガナ欄を書き換える仕組み）などで消えた値を元に戻す
+  await new Promise((r) => setTimeout(r, 300))
+  for (let i = 0; i < hs.length; i++) {
+    try {
+      const now = await hs[i].inputValue()
+      if (before[i] && now !== before[i]) await hs[i].fill(before[i], { timeout: 3000 })
     } catch {}
   }
 }
