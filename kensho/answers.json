@@ -313,5 +313,43 @@
         "【D】東京麹町東急REIホテル"
       ]
     }
+  },
+  "koubo_jp_contest_413557": {
+    "v": 1,
+    "note": "Happy-Note 2026冬号。希望プレゼントを番号で5つ（掲載の1・2は宿泊券）。フリガナは明示",
+    "url": "https://form.happy-note.com/note/present.html",
+    "set": {
+      "ご希望のプレゼントNo.1": "1",
+      "ご希望のプレゼントNo.2": "2",
+      "ご希望のプレゼントNo.3": "3",
+      "ご希望のプレゼントNo.4": "4",
+      "ご希望のプレゼントNo.5": "5",
+      "フリガナ：セイ": "{seiKata}",
+      "フリガナ：メイ": "{meiKata}"
+    }
+  },
+  "koubo_jp_contest_413525": {
+    "v": 1,
+    "skip": "マタニティ＆ベビー向け（妊娠中・乳幼児のいる家庭向け）の懸賞のため応募しない"
+  },
+  "koubo_jp_contest_414482": {
+    "v": 1,
+    "retryUnknown": true,
+    "note": "おいしい山形12月（庄内の干物5品）。11月と同じ形式のフォーム（Q4・Q5は選択肢ごとに別名のチェックボックス）で、同じ入力エラーで止まっていたため11月と同じ回答を使う。前回は入力エラーで未送信",
+    "url": "https://ss.nmai.org/enquete_pre_0812.html",
+    "set": {
+      "W_anna11": true,
+      "W_anna12": true,
+      "W_anna22": true,
+      "W_anna33": true,
+      "W_anna36": true,
+      "Web_Yubin1": "{zip3}",
+      "Web_Yubin2": "{zip4}",
+      "Web_Ken": "{pref}"
+    }
+  },
+  "koubo_jp_contest_414449": {
+    "v": 2,
+    "skip": "応募フォームに画像認証があるため自動では送らない（答えは Q1 ①1276点・Q2 ②サキホコレ）"
   }
 }
