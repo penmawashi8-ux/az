@@ -413,6 +413,8 @@ async function applyOne(it, reapply = false) {
       if (round === 0 && ans?.set) {
         const set = Object.fromEntries(Object.entries(ans.set).map(([k, v]) => [k, typeof v === 'string' ? fillPH(v) : v]))
         const n = await applyAnswers(frame, set)
+        // 回答に応じて出し入れされる欄（「はい」のときだけ出る質問など）が反映されるのを待つ
+        await frame.waitForTimeout(800).catch(() => {})
         quizNote += `・回答メモ${n}項目`
       }
       if (round === 0 && !ans?.quizDone) {
