@@ -410,12 +410,13 @@ async function applyOne(it, reapply = false) {
     }
     let quizNote = ''
     for (let round = 0; round < 8; round++) {
-      if (round === 0 && ans?.set) {
+      // 回答メモは毎ページ入れる（複数ページのフォームでは、2ページ目以降にも回答メモの欄がある）
+      if (ans?.set) {
         const set = Object.fromEntries(Object.entries(ans.set).map(([k, v]) => [k, typeof v === 'string' ? fillPH(v) : v]))
         const n = await applyAnswers(frame, set)
         // 回答に応じて出し入れされる欄（「はい」のときだけ出る質問など）が反映されるのを待つ
         await frame.waitForTimeout(800).catch(() => {})
-        quizNote += `・回答メモ${n}項目`
+        if (round === 0) quizNote += `・回答メモ${n}項目`
       }
       if (round === 0 && !ans?.quizDone) {
         const qz = await solveQuiz(frame, `${landing}\n${text}`)
@@ -453,7 +454,9 @@ async function applyOne(it, reapply = false) {
         const nb = await frame.evaluate(([okSrc, nextSrc]) => {
           const ok = new RegExp(okSrc), next = new RegExp(nextSrc, 'i')
           const txt = (b) => (b.value || b.textContent || b.alt || '').replace(/\s+/g, '')
-          const b = Array.from(document.querySelectorAll('form button, form input[type=submit], form input[type=button], form input[type=image], form a[href^="javascript:" i]')).find((b) => (b.offsetWidth || b.offsetHeight) && next.test(txt(b)) && !ok.test(txt(b)) && txt(b).length < 20)
+          // 文字の入力欄がないページ（クイズだけのページ等）は個人情報を送りようがないので「応募する」も押してよい
+          const noText = !document.querySelector('input[type=text], input[type=email], input[type=tel], input:not([type]), textarea')
+          const b = Array.from(document.querySelectorAll('form button, form input[type=submit], form input[type=button], form input[type=image], form a[href^="javascript:" i]')).find((b) => (b.offsetWidth || b.offsetHeight) && (next.test(txt(b)) || noText) && !/戻る|修正|キャンセル/.test(txt(b)) && (noText || !ok.test(txt(b))) && txt(b).length < 20)
           if (!b) return null
           b.click(); return txt(b)
         }, [SUBMIT_BTN.source, /確認|次へ|進む|すすむ|挑戦する/.source]).catch(() => null)
@@ -468,6 +471,9 @@ async function applyOne(it, reapply = false) {
             continue
           }
         }
+        // エラー表示の要素と、その欄の見出し（どの欄で止まったかを知るため）
+        const errFields = await Promise.all(p.frames().map((f) => f.evaluate(() => Array.from(document.querySelectorAll('[class*=err], [class*=Err], .alert, .invalid-feedback')).filter((e) => (e.innerText || '').trim()).map((e) => { const row = e.closest('tr, dl, li, fieldset, .form-group, div'); const head = (row?.querySelector('th, dt, label, .title, .label')?.innerText || '').replace(/\s+/g, ' ').slice(0, 30); const nm = row?.querySelector('input, select, textarea')?.name || ''; return `${nm}:${head}:${e.innerText.replace(/\s+/g, ' ').slice(0, 30)}` })).catch(() => []))).then((a) => a.flat().slice(0, 10))
+        if (errFields.length) console.log('   errFields', JSON.stringify(errFields))
         const t = (await pageText(p)).replace(/\s+/g, ' ')
         const errs = t.match(/.{0,40}(必須|入力してください|未入力|誤り|エラー|正しく|一致しません|選択してください).{0,40}/g) || []
         return { status: 'dry-ok', reason: `確認[${nb}]→ ${mask(errs.slice(0, 8).join(' / ')).slice(0, 600) || 'エラー表示なし'}` }
