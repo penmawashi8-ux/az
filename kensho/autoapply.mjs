@@ -444,6 +444,8 @@ async function applyOne(it, reapply = false) {
         // allowBlank: 任意の会員番号欄など、空欄のままでよいと Claude が確認した懸賞
         if (info.blank.length && !ans?.allowBlank) return { status: 'skip', reason: `答えられない項目あり(${info.blank.slice(0, 3).join(',')})` }
       }
+      // ignoreMissing: 条件付きで隠れる欄など、Claude が確認して空欄でよいと分かっている欄
+      if (ans?.ignoreMissing) r.missing = r.missing.filter((m) => !ans.ignoreMissing.some((n) => m.startsWith(n)))
       if (r.missing.length) return { status: 'skip', reason: `必須項目が埋められない(${r.missing.slice(0, 3).join(',')})` }
       if (CONFIRM_ONLY) {
         const fn = () => Array.from(document.querySelectorAll('input, select, textarea')).filter((e) => e.name && !['hidden', 'submit', 'button', 'image'].includes(e.type)).map((e) => e.name)
