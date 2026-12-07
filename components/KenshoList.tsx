@@ -22,6 +22,8 @@ type Item = {
   xPrompt?: string
   xPhrases?: string[]
   xAnswer?: string
+  manualHint?: string
+  manualUrl?: string
   xFollows?: string[]
   xImageTag?: boolean
   webOpen?: boolean
@@ -33,7 +35,7 @@ type Item = {
 
 type Data = { updatedAt: string; methodLabels: Record<string, string>; items: Item[] }
 type Mark = 'applied' | 'hidden'
-type Tab = 'todo' | 'x' | 'history' | 'hidden'
+type Tab = 'todo' | 'manual' | 'x' | 'history' | 'hidden'
 
 // GitHub Actions が毎時更新する kensho-data ブランチ
 const DATA_URL = 'https://raw.githubusercontent.com/penmawashi8-ux/az/kensho-data/data.json'
@@ -586,12 +588,15 @@ export default function KenshoList() {
     setUndo(withUndo ? { id, prev: marks[id] } : null)
   }
 
+  // ボットが画像認証で止まった懸賞（本人が画像認証だけ解けば応募できる）
+  const needsHuman = (it: Item) => /画像認証|reCAPTCHA|CAPTCHA/i.test(bot[it.id]?.reason || '')
   const items = useMemo(() => {
     if (!data) return []
     let xs = data.items.filter((it) => !EXCLUDED(it)).filter((it) => {
       const m = markOf(it.id)
       const visible = !(hidePurchase && it.methods.includes('purchase'))
-      if (tab === 'todo') return !m && visible && !isX(it)
+      if (tab === 'manual') return !m && needsHuman(it)
+      if (tab === 'todo') return !m && visible && !isX(it) && !needsHuman(it)
       if (tab === 'x') return !m && visible && isX(it)
       if (tab === 'history') return false
       return m === tab
@@ -602,10 +607,11 @@ export default function KenshoList() {
   }, [data, marks, bot, tab, hidePurchase, sort])
 
   const counts = useMemo(() => {
-    const c = { todo: 0, x: 0, applied: 0, hidden: 0 }
+    const c = { todo: 0, manual: 0, x: 0, applied: 0, hidden: 0 }
     data?.items.filter((it) => !EXCLUDED(it)).forEach((it) => {
       const m = markOf(it.id)
       if (m) c[m]++
+      else if (needsHuman(it)) c.manual++
       else if (!(hidePurchase && it.methods.includes('purchase'))) c[isX(it) ? 'x' : 'todo']++
     })
     return c
@@ -656,9 +662,9 @@ export default function KenshoList() {
       </header>
 
       <nav className="k-tabs" role="tablist">
-        {(['todo', 'x', 'history', 'hidden'] as Tab[]).map((t) => (
+        {(['todo', 'manual', 'x', 'history', 'hidden'] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
-            {t === 'todo' ? '未応募' : t === 'x' ? 'X' : t === 'history' ? '応募済み' : 'スキップ'}
+            {t === 'todo' ? '未応募' : t === 'manual' ? '手で応募' : t === 'x' ? 'X' : t === 'history' ? '応募済み' : 'スキップ'}
             <span className="k-count">{t === 'history' ? history.filter((h) => OKS.includes(h.status)).length : counts[t]}</span>
           </button>
         ))}
@@ -741,6 +747,11 @@ export default function KenshoList() {
       {error && <p className="k-empty">データを読み込めませんでした（{error}）</p>}
       {data && items.length === 0 && tab !== 'history' && <p className="k-empty">{tab === 'todo' ? '新しい懸賞はありません。次の更新を待ちましょう。' : 'まだありません。'}</p>}
 
+      {tab === 'manual' && items.length > 0 && (
+        <p className="k-note">
+          画像認証があるためボットが送らなかった懸賞です。応募ページで上の「入力」ブックマークレットを押すと名前・住所などが入るので、画像認証を解いて送信してください。クイズの答えが分かっているものは下に書いてあります。
+        </p>
+      )}
       {tab === 'x' && (
         <details className="k-add" open={!!addMsg || undefined}>
           <summary>Xで見つけた懸賞を追加</summary>
@@ -861,6 +872,7 @@ export default function KenshoList() {
               <a className="k-title" href={it.url} target="_blank" rel="noopener noreferrer">
                 {it.title}
               </a>
+              {tab === 'manual' && it.manualHint && <p className="k-note">💡 {it.manualHint}</p>}
               <div className="k-chips">
                 {it.methods.map((m) => (
                   <span key={m} className={`k-chip k-${m}`}>
@@ -886,6 +898,21 @@ export default function KenshoList() {
                       mark(it.id, 'applied')
                     }}>
                       投稿を開く
+                    </a>
+                    <button className="k-btn" onClick={() => mark(it.id, 'hidden')}>
+                      スキップ
+                    </button>
+                  </>
+                ) : tab === 'manual' ? (
+                  <>
+                    <a
+                      className="k-btn primary"
+                      href={it.manualUrl || target}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => mark(it.id, 'applied')}
+                    >
+                      応募ページを開く
                     </a>
                     <button className="k-btn" onClick={() => mark(it.id, 'hidden')}>
                       スキップ

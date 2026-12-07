@@ -100,7 +100,8 @@
   },
   "koubo_jp_contest_389434": {
     "v": 1,
-    "skip": "応募フォームにreCAPTCHA（画像認証）があるため自動では送らない"
+    "skip": "応募フォームにreCAPTCHA（画像認証）があるため自動では送らない",
+    "url": "https://form.run/@planning-nd5X0qoY1jF3CiflSaFj"
   },
   "koubo_jp_contest_411557": {
     "v": 1,
@@ -108,7 +109,8 @@
   },
   "koubo_jp_contest_399108": {
     "v": 1,
-    "skip": "応募フォームに画像認証（CAPTCHA）があるため自動では送らない（答えはB:加藤清正）"
+    "skip": "応募フォームに画像認証（CAPTCHA）があるため自動では送らない（答えはB:加藤清正）",
+    "url": "https://www.ja-sakai.or.jp/tanken/present/entry-form/"
   },
   "koubo_jp_contest_408640": {
     "v": 1,
@@ -170,7 +172,8 @@
   },
   "koubo_jp_contest_407318": {
     "v": 2,
-    "skip": "応募フォームに画像認証があるため自動では送らない（答えは『上記すべて』）"
+    "skip": "応募フォームに画像認証があるため自動では送らない（答えは『上記すべて』）",
+    "url": "https://jpa-keiran-campaig.jp/quiz/"
   },
   "koubo_jp_contest_391487": {
     "v": 2,
@@ -266,7 +269,8 @@
   },
   "koubo_jp_contest_399112": {
     "v": 2,
-    "skip": "応募フォームに画像認証があるため自動では送らない（答えは B・C・A）"
+    "skip": "応募フォームに画像認証があるため自動では送らない（答えは B・C・A）",
+    "url": "https://www.epinard.jp/presentquiz/"
   },
   "koubo_jp_contest_405109": {
     "v": 1,
@@ -350,7 +354,8 @@
   },
   "koubo_jp_contest_414449": {
     "v": 2,
-    "skip": "応募フォームに画像認証があるため自動では送らない（答えは Q1 ①1276点・Q2 ②サキホコレ）"
+    "skip": "応募フォームに画像認証があるため自動では送らない（答えは Q1 ①1276点・Q2 ②サキホコレ）",
+    "url": "https://form.ja-group.or.jp/ja0243/quiz"
   },
   "koubo_jp_contest_415117": {
     "v": 1,

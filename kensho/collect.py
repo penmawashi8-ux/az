@@ -828,6 +828,21 @@ def main() -> int:
             xa = json.load(f)
     except (OSError, ValueError):
         xa = {}
+    # 画像認証で自動応募しない懸賞に、Claude が調べた答え・応募先を「手で応募」用に載せる（answers.json の skip / url）
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "answers.json"), encoding="utf-8") as f:
+            ans = json.load(f)
+    except (OSError, ValueError):
+        ans = {}
+    for it in alive:
+        a = ans.get(it["id"]) if isinstance(ans.get(it["id"]), dict) else {}
+        m = re.search(r"[（(](答え[^）)]*)[）)]", a.get("skip", "") or "")
+        if m:
+            it["manualHint"] = m.group(1)
+        else:
+            it.pop("manualHint", None)
+        if a.get("url") and "画像認証" in (a.get("skip", "") or ""):
+            it["manualUrl"] = a["url"]
     for it in alive:
         if isinstance(xa.get(it["id"]), str):
             it["xAnswer"] = xa[it["id"]]
