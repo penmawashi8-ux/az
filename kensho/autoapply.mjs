@@ -508,7 +508,8 @@ async function applyOne(it, reapply = false) {
         const nx = await bestFrame(p)
         const namesAfter = nx.frame ? await nx.frame.evaluate(() => Array.from(document.querySelectorAll('input, select, textarea')).filter((e) => e.name && !['hidden', 'submit', 'button', 'image'].includes(e.type)).map((e) => e.name)).catch(() => []) : []
         const fresh2 = namesAfter.filter((n) => !namesBefore.has(n))
-        if (fresh2.length && !/(入力してください|正しく入力|入力されていません|選択されていません|未入力|未選択|エラーが|不備)/.test(fresh.slice(0, 600))) {
+        // 入力エラーで戻されたページは同じ入力欄が並ぶので、新しい入力欄が出たら次のページと判断する（見出しの「入力してください」等はエラーではない）
+        if (fresh2.length) {
           frame = nx.frame
           continue
         }
