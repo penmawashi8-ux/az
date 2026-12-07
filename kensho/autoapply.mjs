@@ -124,7 +124,7 @@ const NO_AUTO = /(自動|機械的|プログラム|ツール|ボット|bot|ス�
 const DONE = /応募(が|を)?(完了|受け付け|受付)|受け?付けました|受付(が|を)?完了|送信(が|を)?完了|ご応募(いただき|頂き)|ありがとうございました|ありがとうございます|エントリー(が|を)?完了|thank\s*you/i
 const NG_BTN = /戻る|修正|キャンセル|リセット|クリア|ログイン|検索|シェア|閉じる|会員登録|新規登録/
 const SUBMIT_BTN = /応募する|送信する|この内容で|^送信$|^応募$|確定|エントリーする|応募を確定|上記内容で|内容を送信|を送信$|送信$/
-const NEXT_BTN = /確認|次へ|進む|submit/i
+const NEXT_BTN = /確認|次へ|進む|すすむ|挑戦する|submit/i
 
 function rank(it) {
   const a = applied[it.id]
@@ -173,7 +173,9 @@ async function bestFrame(page) {
       .evaluate(() =>
         Array.from(document.querySelectorAll('input, textarea, select, [role=radiogroup]')).filter((e) => {
           const t = (e.getAttribute('type') || '').toLowerCase()
-          return !['hidden', 'submit', 'button', 'search', 'image'].includes(t) && (e.offsetWidth || e.offsetHeight)
+          // 見た目のために隠したラジオ・チェックボックス（ラベルだけ見える）も数える
+          const lab = (e.labels && e.labels[0]) || null
+          return !['hidden', 'submit', 'button', 'search', 'image'].includes(t) && ((e.offsetWidth || e.offsetHeight) || (['radio', 'checkbox'].includes(t) && lab && (lab.offsetWidth || lab.offsetHeight)))
         }).length,
       )
       .catch(() => 0)
@@ -407,7 +409,7 @@ async function applyOne(it, reapply = false) {
       console.log('   text', `${landing}\n${text}`.replace(/\s+/g, ' ').slice(0, 2500))
     }
     let quizNote = ''
-    for (let round = 0; round < 4; round++) {
+    for (let round = 0; round < 8; round++) {
       if (round === 0 && ans?.set) {
         const set = Object.fromEntries(Object.entries(ans.set).map(([k, v]) => [k, typeof v === 'string' ? fillPH(v) : v]))
         const n = await applyAnswers(frame, set)
@@ -441,16 +443,27 @@ async function applyOne(it, reapply = false) {
         if (info.blank.length && !ans?.allowBlank) return { status: 'skip', reason: `答えられない項目あり(${info.blank.slice(0, 3).join(',')})` }
       }
       if (r.missing.length) return { status: 'skip', reason: `必須項目が埋められない(${r.missing.slice(0, 3).join(',')})` }
-      if (CONFIRM_ONLY && round === 0) {
+      if (CONFIRM_ONLY) {
+        const fn = () => Array.from(document.querySelectorAll('input, select, textarea')).filter((e) => e.name && !['hidden', 'submit', 'button', 'image'].includes(e.type)).map((e) => e.name)
+        const namesB = new Set(await frame.evaluate(fn).catch(() => []))
         const nb = await frame.evaluate(([okSrc, nextSrc]) => {
           const ok = new RegExp(okSrc), next = new RegExp(nextSrc, 'i')
           const txt = (b) => (b.value || b.textContent || b.alt || '').replace(/\s+/g, '')
           const b = Array.from(document.querySelectorAll('form button, form input[type=submit], form input[type=button], form input[type=image], form a[href^="javascript:" i]')).find((b) => (b.offsetWidth || b.offsetHeight) && next.test(txt(b)) && !ok.test(txt(b)) && txt(b).length < 20)
           if (!b) return null
           b.click(); return txt(b)
-        }, [SUBMIT_BTN.source, /確認|次へ|進む/.source]).catch(() => null)
-        if (!nb) return { status: 'dry-ok', reason: '確認ボタンなし（最終送信の可能性があるため押さない）' }
+        }, [SUBMIT_BTN.source, /確認|次へ|進む|すすむ|挑戦する/.source]).catch(() => null)
+        if (!nb) return { status: 'dry-ok', reason: `確認ボタンなし（最終送信の可能性があるため押さない）${round ? `・${round}ページ進んだ` : ''}` }
         await p.waitForLoadState('load').catch(() => {}); await p.waitForTimeout(2500)
+        // 次の設問ページ（新しい入力欄がある）なら、そのページも入力して進む（最終送信はしない）
+        {
+          const nx = await bestFrame(p)
+          const namesA = nx.frame ? await nx.frame.evaluate(fn).catch(() => []) : []
+          if (namesA.some((n) => !namesB.has(n))) {
+            frame = nx.frame
+            continue
+          }
+        }
         const t = (await pageText(p)).replace(/\s+/g, ' ')
         const errs = t.match(/.{0,40}(必須|入力してください|未入力|誤り|エラー|正しく|一致しません|選択してください).{0,40}/g) || []
         return { status: 'dry-ok', reason: `確認[${nb}]→ ${mask(errs.slice(0, 8).join(' / ')).slice(0, 600) || 'エラー表示なし'}` }
@@ -459,6 +472,7 @@ async function applyOne(it, reapply = false) {
 
       const before = p.url()
       const beforeText = await pageText(p)
+      const namesBefore = new Set(await frame.evaluate(() => Array.from(document.querySelectorAll('input, select, textarea')).filter((e) => e.name && !['hidden', 'submit', 'button', 'image'].includes(e.type)).map((e) => e.name)).catch(() => []))
       let btn = await clickSubmit(frame)
       // フレームで組まれた確認画面などは、入力欄のないフレームにボタンがあるので全フレームを探す
       if (!btn) for (const f of p.frames()) if (f !== frame && (btn = await clickSubmit(f).catch(() => null))) { frame = f; break }
@@ -488,6 +502,16 @@ async function applyOne(it, reapply = false) {
       // 確認画面のURL（/confirm 等）では「ご入力ありがとうございます」等があっても完了扱いしない
       if (!notYet && (doneUrl || (DONE.test(fresh) && !confirmUrl)) && !/(入力してください|入力されていません|正しく入力|不備|エラーが発生)/.test(fresh.slice(0, 800))) {
         return { status: 'applied', reason: (/メール.{0,10}(確認|認証|届|送信)/.test(fresh) ? '確認メールあり' : '') + quizNote + (hasEmail ? '' : '・メール欄なし'), trace }
+      }
+      // 複数ページのフォーム（クイズ→設問→個人情報 等）：前と違う入力欄が並ぶ新しいページに進んだら、エラーではなく次のページとして続ける
+      if (!isConfirm && !doneUrl) {
+        const nx = await bestFrame(p)
+        const namesAfter = nx.frame ? await nx.frame.evaluate(() => Array.from(document.querySelectorAll('input, select, textarea')).filter((e) => e.name && !['hidden', 'submit', 'button', 'image'].includes(e.type)).map((e) => e.name)).catch(() => []) : []
+        const fresh2 = namesAfter.filter((n) => !namesBefore.has(n))
+        if (fresh2.length && !/(入力してください|正しく入力|入力されていません|選択されていません|未入力|未選択|エラーが|不備)/.test(fresh.slice(0, 600))) {
+          frame = nx.frame
+          continue
+        }
       }
       if (!isConfirm && /(必須|入力してください|正しく入力|エラー|不正|不備|入力されていません|選択されていません|未入力|未選択|選択してください|入力しないでください|チェックを入れ)/.test(fresh.slice(0, 1500))) return { status: 'fail', reason: '送信時に入力エラー', trace }
       if (DONE.test(fresh) && !confirmUrl && !notYet) {

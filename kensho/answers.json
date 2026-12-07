@@ -373,5 +373,39 @@
   "koubo_jp_contest_416429": {
     "v": 1,
     "skip": "妊娠中・乳幼児の家庭向け（出産予定日等の入力が必要）のため応募しない"
+  },
+  "www_chance_com_present_detail_719184_": {
+    "v": 1,
+    "force": true,
+    "quizDone": true,
+    "note": "全日本菓子協会 お菓子クイズ（3,300名に3,300円分のお菓子、2027/1/15締切）。公式 okashi-navi.com/quiz2026 の WEBCAS フォーム（同意→Q1→Q2→Q3→個人情報の複数ページ）。Q1 笑顔(A)、Q2 常に少し多めに買って備える(A)、Q3 砂糖は脳や体のエネルギー源(B)",
+    "url": "https://www14.webcas.net/form/pub/okashinavi/quiz2026",
+    "set": {
+      "c_q19": "0",
+      "c_q18": "0",
+      "c_q2": "0",
+      "c_q3": "1",
+      "c_q4_first": "{sei}",
+      "c_q4_second": "{mei}",
+      "c_q5_first": "{seiKana}",
+      "c_q5_second": "{meiKana}",
+      "c_q20": "{age}",
+      "c_q21": "{genderShort}",
+      "c_q23": "{email}",
+      "c_q6_left": "{zip3}",
+      "c_q6_right": "{zip4}",
+      "c_q7": "{pref}",
+      "c_q8": "{city}",
+      "c_q9": "{addr}",
+      "c_q10": "{bldg}",
+      "c_q22_areacode": "{tel1}",
+      "c_q22_citycode": "{tel2}",
+      "c_q22_subscribercode": "{tel3}",
+      "c_q11": "会社員",
+      "c_q14": "いいえ",
+      "c_q16": [
+        "お菓子ナビ.com（HP）"
+      ]
+    }
   }
 }
