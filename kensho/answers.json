@@ -413,5 +413,33 @@
       "c_q13",
       "c_q17"
     ]
+  },
+  "koubo_jp_contest_418245": {
+    "v": 1,
+    "url": "https://form.ja-group.or.jp/ja0226/present202612",
+    "skip": "応募フォームに画像認証（reCAPTCHA）があるため自動では送らない（答えは②袋をかけず太陽の光をたっぷり浴びて育てられていること）"
+  },
+  "koubo_jp_contest_419148": {
+    "v": 1,
+    "quizDone": true,
+    "note": "A2Care 宝塚歌劇 月組 貸切公演ご招待（400名、1/15締切）。クイズ『M〇-T®』は同社の除菌技術 MA-T なので『A』",
+    "url": "https://ws.formzu.net/fgen/S55382470/",
+    "set": {
+      "text988": "A",
+      "choi506": "Webサイト",
+      "tkem001": "{email}",
+      "tkem001-check": "{email}",
+      "tkna001": "{sei}　{mei}",
+      "tkna743": "{seiKata}　{meiKata}",
+      "tkad632-zipcode1": "{zip3}",
+      "tkad632-zipcode2": "{zip4}",
+      "tkad632-pref": "{pref}",
+      "tkad632-city": "{city}",
+      "tkad632-chomei": "{addr}",
+      "tkad632-tatemono": "{bldg}",
+      "tkph532-1": "{tel1}",
+      "tkph532-2": "{tel2}",
+      "tkph532-3": "{tel3}"
+    }
   }
 }
