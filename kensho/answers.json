@@ -441,5 +441,23 @@
       "tkph532-2": "{tel2}",
       "tkph532-3": "{tel3}"
     }
+  },
+  "koubo_jp_contest_420659": {
+    "v": 1,
+    "skip": "福岡県農林水産物ブランド化推進協議会 12月（八女電照菊のブーケ）の重複掲載。koubo_jp_contest_415117 で応募済みのため二重応募しない"
+  },
+  "koubo_jp_contest_420190": {
+    "v": 1,
+    "skip": "Instagramのアカウント名と、実際に見た投稿の感想が必須のため応募しない（作ると事実と違う回答になる）"
+  },
+  "koubo_jp_contest_420776": {
+    "v": 1,
+    "note": "名門大洋フェリー（シティライン）セレッソ大阪2027カレンダー。都道府県(ken)が郵便番号の自動入力と別の欄で未選択のまま止まっていた",
+    "url": "https://www.cityline.co.jp/?page_id=5781",
+    "set": {
+      "ken": "{pref}",
+      "address_req_jpa": "{cityAddr}{bldg}",
+      "zipcode": "{zip}"
+    }
   }
 }
