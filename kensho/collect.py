@@ -841,7 +841,7 @@ def main() -> int:
             it["manualHint"] = m.group(1)
         else:
             it.pop("manualHint", None)
-        if a.get("url") and "画像認証" in (a.get("skip", "") or ""):
+        if a.get("url") and re.search(r"画像認証|手で応募", a.get("skip", "") or ""):
             it["manualUrl"] = a["url"]
     for it in alive:
         if isinstance(xa.get(it["id"]), str):

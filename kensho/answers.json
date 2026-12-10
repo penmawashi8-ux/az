@@ -459,5 +459,10 @@
       "address_req_jpa": "{cityAddr}{bldg}",
       "zipcode": "{zip}"
     }
+  },
+  "www_chance_com_present_detail_723784_": {
+    "v": 1,
+    "url": "https://apply.e-tumo.jp/pref-saitama-u/offer/offerList_detail?tempString=sainokunidayoriWEB",
+    "skip": "メール確認が必要な電子申請のため手で応募（答えは Q1 ○・Q2 ○・Q3 ×。『利用者登録せずに申し込む』から）"
   }
 }

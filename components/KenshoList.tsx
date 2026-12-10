@@ -589,7 +589,7 @@ export default function KenshoList() {
   }
 
   // ボットが画像認証で止まった懸賞（本人が画像認証だけ解けば応募できる）
-  const needsHuman = (it: Item) => /画像認証|reCAPTCHA|CAPTCHA/i.test(bot[it.id]?.reason || '')
+  const needsHuman = (it: Item) => !!it.manualHint || /画像認証|reCAPTCHA|CAPTCHA|手で応募/i.test(bot[it.id]?.reason || '')
   const items = useMemo(() => {
     if (!data) return []
     let xs = data.items.filter((it) => !EXCLUDED(it)).filter((it) => {
