@@ -427,6 +427,11 @@ async function applyOne(it, reapply = false) {
       }
       const r = await frame.evaluate(`(${filler})(${JSON.stringify(profile)})`)
       await retype(frame)
+      // setAfter: ほかの欄をすべて入れたあとでないと押せない確認用チェック等
+      if (ans?.setAfter) {
+        await applyAnswers(frame, ans.setAfter)
+        r.missing = r.missing.filter((m) => !Object.keys(ans.setAfter).some((n) => m.startsWith(n)))
+      }
       if (r.login) return { status: 'skip', reason: 'ログインが必要' }
       if (r.captcha) return { status: 'skip', reason: '画像認証あり' }
       if (round === 0 && r.filled === 0 && !(ans?.set && /回答メモ[1-9]/.test(quizNote))) return { status: 'skip', reason: '入力欄が個人情報フォームでない' }

@@ -464,5 +464,33 @@
     "v": 1,
     "url": "https://apply.e-tumo.jp/pref-saitama-u/offer/offerList_detail?tempString=sainokunidayoriWEB",
     "skip": "メール確認が必要な電子申請のため手で応募（答えは Q1 ○・Q2 ○・Q3 ×。『利用者登録せずに申し込む』から）"
+  },
+  "koubo_jp_contest_421527": {
+    "v": 1,
+    "note": "第一三共ヘルスケア『健康美塾』12月号プレゼント。WEBCASで欄の見出しが離れているため住所欄と『知ったきっかけ』を指定",
+    "url": "https://www14.webcas.net/form/pub/dshc/bjk_present2612",
+    "set": {
+      "c_q61": "健康美塾の公式サイト",
+      "c_q1": "{sei} {mei}",
+      "c_q72": "{email}",
+      "c_q3_left": "{zip3}",
+      "c_q3_right": "{zip4}",
+      "c_q4": "{pref}",
+      "c_q5": "{city}",
+      "c_q6": "{addr}{bldg}",
+      "c_q11_areacode": "{tel1}",
+      "c_q11_citycode": "{tel2}",
+      "c_q11_subscribercode": "{tel3}",
+      "c_q74": "{birthYear}",
+      "c_q75": "会社員"
+    }
+  },
+  "koubo_jp_contest_421564": {
+    "v": 1,
+    "note": "裾野中央自動車学校 歴史を創った名車達2027年カレンダー。『入力内容を確認後チェック』の確認用チェック欄（確認画面なし）",
+    "url": "https://www.susochu-ds.co.jp/present/",
+    "setAfter": {
+      "check": true
+    }
   }
 }
