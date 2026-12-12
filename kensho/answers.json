@@ -492,5 +492,10 @@
     "setAfter": {
       "check": true
     }
+  },
+  "www_chance_com_present_detail_723893_": {
+    "v": 1,
+    "url": "https://apply.e-tumo.jp/pref-hyogo-u/offer/userLoginDispNon?tempSeq=7181&accessFrom=",
+    "skip": "メール確認が必要な電子申請のため手で応募（答えは50点。希望はチョコか日めくりカレンダー等。メール dayori@koho.pref.hyogo.lg.jp に答え・希望の賞品・住所・氏名・電話・感想を書いて送っても応募可）"
   }
 }
