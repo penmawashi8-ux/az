@@ -568,7 +568,9 @@ export default function KenshoList() {
           setTab('x')
           setAddMsg(added ? '追加しました（Xタブの先頭にあります）' : 'XのURLを読み取れませんでした')
         }
-        mine = mine.filter((m) => !d.items.some((x) => xPostOf(x)?.id === xPostOf(m)?.id))
+        // 欠けた項目があっても落ちないように整える
+        d.items = (d.items || []).filter(Boolean).map((x) => ({ ...x, methods: Array.isArray(x.methods) ? x.methods : [], prize: x.prize || '', title: x.title || '' }))
+        mine = mine.filter((m) => m && Array.isArray(m.methods) && !d.items.some((x) => xPostOf(x)?.id === xPostOf(m)?.id))
         setData({ ...d, items: [...mine, ...d.items] })
       })
       .catch((e) => setError(String(e)))

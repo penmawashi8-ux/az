@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import KenshoList from '@/components/KenshoList'
+import KenshoBoundary from '@/components/KenshoBoundary'
 
 export const metadata: Metadata = {
   title: '懸賞リスト',
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 }
 
 export default function KenshoPage() {
-  return <KenshoList />
+  return (
+    <KenshoBoundary>
+      <KenshoList />
+    </KenshoBoundary>
+  )
 }
