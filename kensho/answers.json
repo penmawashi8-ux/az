@@ -497,5 +497,20 @@
     "v": 1,
     "url": "https://apply.e-tumo.jp/pref-hyogo-u/offer/userLoginDispNon?tempSeq=7181&accessFrom=",
     "skip": "メール確認が必要な電子申請のため手で応募（答えは50点。希望はチョコか日めくりカレンダー等。メール dayori@koho.pref.hyogo.lg.jp に答え・希望の賞品・住所・氏名・電話・感想を書いて送っても応募可）"
+  },
+  "koubo_jp_contest_423028": {
+    "v": 1,
+    "quizDone": true,
+    "note": "茨城をたべよう第625回。1月10日『ほしいもの日』：一と十を重ねると『干』。フォームは第624回と同じ（name属性なし、idで指定）",
+    "set": {
+      "#quizanswerfm": "干",
+      "#i-email": "{email}",
+      "#i-name": "{name}",
+      "#i-area": "{pref}"
+    }
+  },
+  "koubo_jp_contest_422599": {
+    "v": 1,
+    "skip": "JA新いわて今月のクイズ（毎月の映像クイズ形式で正確に答えられない）"
   }
 }
