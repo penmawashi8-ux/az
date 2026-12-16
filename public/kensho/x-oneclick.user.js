@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         懸賞リスト ワンボタン応募
 // @namespace    penmawashi8-ux.kensho
-// @version      1.0.4
+// @version      1.0.5
 // @description  懸賞リストの「ワンボタン応募」から開いたXの投稿で、フォロー・リポスト・いいねを押して懸賞リストへ戻る
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -19,7 +19,7 @@
  */
 ;(function () {
   'use strict'
-  const VERSION = '1.0.3'
+  const VERSION = '1.0.5'
   const JOB_KEY = 'kensho.xjob'
 
   // 懸賞リスト側：このスクリプトが入っていることを知らせる
@@ -158,8 +158,8 @@
 
   async function onPost(job) {
     banner('懸賞リスト：ポストを読み込み中…', job, true)
-    const art = await waitFor(() => focalTweet(job.id))
-    if (!art) return fail(job, 'ポストが見つかりません（ログインしていないかも）')
+    const art = await waitFor(() => focalTweet(job.id), 20000)
+    if (!art) return fail(job, 'ポストが見つかりません（' + diagnose() + '）')
     await pause()
 
     // リポスト（引用ポストだけが条件の懸賞ではしない）
@@ -229,6 +229,21 @@
     banner('完了：' + job.log.join('・') + '。懸賞リストに戻ります', job, false)
     await sleep(900)
     goBack(job, true)
+  }
+
+  /** 失敗したときに画面の様子を短く伝える（直すための手がかり） */
+  function diagnose() {
+    const q = (sel) => document.querySelectorAll(sel).length
+    const loggedIn = q('[data-testid="AppTabBar_Profile_Link"], [data-testid="SideNav_AccountSwitcher_Button"], [data-testid="SideNav_NewTweet_Button"]') > 0
+    const loginWall = q('[data-testid="loginButton"], [data-testid="signupButton"], a[href="/login"], a[href="/i/flow/login"]') > 0
+    const parts = []
+    if (loginWall && !loggedIn) parts.push('このブラウザでXにログインしていません')
+    else if (loggedIn) parts.push('ログイン済み')
+    else parts.push('ログイン状態不明')
+    parts.push('投稿' + q('article') + '・RT' + q('[data-testid="retweet"],[data-testid="unretweet"]') + '・いいね' + q('[data-testid="like"],[data-testid="unlike"]'))
+    parts.push(location.pathname.slice(0, 40))
+    parts.push('v' + VERSION)
+    return parts.join(' / ')
   }
 
   function fail(job, why) {

@@ -63,7 +63,7 @@ const PROFILE_KEY = 'kensho.profile.v1'
 const RUN_KEY = 'kensho.run.v1'
 const USERSCRIPT_PATH = '/kensho/x-oneclick.user.js'
 // public/kensho/x-oneclick.user.js の @version と合わせる
-const USERSCRIPT_VERSION = '1.0.4'
+const USERSCRIPT_VERSION = '1.0.5'
 
 // Xで自分で見つけた懸賞（投稿URLを貼って追加したもの）。この端末だけに保存
 const MANUAL_KEY = 'kensho.manualX.v1'
