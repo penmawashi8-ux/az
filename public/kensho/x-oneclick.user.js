@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         懸賞リスト ワンボタン応募
 // @namespace    penmawashi8-ux.kensho
-// @version      1.0.3
+// @version      1.0.4
 // @description  懸賞リストの「ワンボタン応募」から開いたXの投稿で、フォロー・リポスト・いいねを押して懸賞リストへ戻る
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -141,7 +141,19 @@
     for (const a of document.querySelectorAll('article a[href*="/status/' + id + '"]')) {
       if (a.querySelector('time')) return a.closest('article')
     }
-    return document.querySelector('article[tabindex="-1"]')
+    const byTab = document.querySelector('article[tabindex="-1"]')
+    if (byTab) return byTab
+    // 画面の作りが変わっても見つけられるように：最初のリポスト（またはリポスト取り消し）ボタンを含み、
+    // いいねボタンも含む一番小さいまとまりを、告知ポスト本体とみなす
+    const tw = document.querySelector('[data-testid="tweet"]')
+    if (tw) return tw
+    const rt = document.querySelector('[data-testid="retweet"], [data-testid="unretweet"]')
+    if (!rt) return null
+    let x = rt.parentElement
+    for (let i = 0; x && i < 12; i++, x = x.parentElement) {
+      if (x.querySelector('[data-testid="like"], [data-testid="unlike"]')) return x
+    }
+    return rt.parentElement
   }
 
   async function onPost(job) {
