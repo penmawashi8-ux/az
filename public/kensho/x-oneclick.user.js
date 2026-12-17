@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         懸賞リスト ワンボタン応募
 // @namespace    penmawashi8-ux.kensho
-// @version      1.0.5
+// @version      1.0.6
 // @description  懸賞リストの「ワンボタン応募」から開いたXの投稿で、フォロー・リポスト・いいねを押して懸賞リストへ戻る
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -19,7 +19,7 @@
  */
 ;(function () {
   'use strict'
-  const VERSION = '1.0.5'
+  const VERSION = '1.0.6'
   const JOB_KEY = 'kensho.xjob'
 
   // 懸賞リスト側：このスクリプトが入っていることを知らせる
@@ -131,29 +131,44 @@
   }
 
   const lc = (s) => (s || '').toLowerCase()
-  const followBtn = (user) =>
-    [...document.querySelectorAll('[data-testid$="-follow"], [data-testid$="-unfollow"]')].find((b) =>
-      lc(b.getAttribute('aria-label')).includes('@' + lc(user))
+  // Xは data-testid（目印）を消したり変えたりするので、ボタンの読み上げ名（aria-label）でも探す
+  const label = (b) => lc((b.getAttribute('aria-label') || '') + ' ' + (b.getAttribute('data-testid') || ''))
+  const buttons = (root) => [...(root || document).querySelectorAll('button, [role="button"]')]
+  const RE = {
+    unretweet: /unretweet|リポスト済み|リポストを取り消|reposted|undo repost|retweeted/,
+    retweet: /retweet|リポスト|repost/,
+    unlike: /unlike|いいね済み|いいねを取り消|いいねしました|liked/,
+    like: /like|いいね/,
+  }
+  const isUnRt = (b) => RE.unretweet.test(label(b))
+  const isRt = (b) => !isUnRt(b) && RE.retweet.test(label(b)) && !/引用|quote/.test(label(b))
+  const isUnLike = (b) => RE.unlike.test(label(b))
+  const isLike = (b) => !isUnLike(b) && RE.like.test(label(b))
+  const find = (root, fn) => buttons(root).find(fn)
+  const rtConfirm = () =>
+    document.querySelector('[data-testid="retweetConfirm"]') ||
+    [...document.querySelectorAll('[role="menuitem"], [role="menu"] [role="button"], [role="menu"] button')].find((m) =>
+      /^(リポスト|repost|retweet)$/i.test((m.textContent || '').trim())
     )
+
+  const followBtn = (user) =>
+    buttons().find((b) => {
+      const l = label(b)
+      return l.includes('@' + lc(user)) && /follow|フォロー/.test(l)
+    })
+  const isFollowing = (b) => /unfollow|解除|フォロー中|following/.test(label(b))
 
   /** 告知ポスト本体（返信スレッドの親ポストではなく、URLのIDのポスト） */
   function focalTweet(id) {
-    for (const a of document.querySelectorAll('article a[href*="/status/' + id + '"]')) {
-      if (a.querySelector('time')) return a.closest('article')
+    const arts = [...document.querySelectorAll('article')]
+    const hasRt = (a) => buttons(a).some((b) => isRt(b) || isUnRt(b))
+    for (const a of arts) {
+      if ([...a.querySelectorAll('a[href*="/status/' + id + '"]')].some((x) => x.querySelector('time')) && hasRt(a)) return a
     }
-    const byTab = document.querySelector('article[tabindex="-1"]')
+    const byTab = arts.find((a) => a.getAttribute('tabindex') === '-1' && hasRt(a))
     if (byTab) return byTab
-    // 画面の作りが変わっても見つけられるように：最初のリポスト（またはリポスト取り消し）ボタンを含み、
-    // いいねボタンも含む一番小さいまとまりを、告知ポスト本体とみなす
-    const tw = document.querySelector('[data-testid="tweet"]')
-    if (tw) return tw
-    const rt = document.querySelector('[data-testid="retweet"], [data-testid="unretweet"]')
-    if (!rt) return null
-    let x = rt.parentElement
-    for (let i = 0; x && i < 12; i++, x = x.parentElement) {
-      if (x.querySelector('[data-testid="like"], [data-testid="unlike"]')) return x
-    }
-    return rt.parentElement
+    // 返信の親ポストが上にあることがあるので、IDへのリンクを含むものを優先、なければボタンのある最初の投稿
+    return arts.find((a) => a.querySelector('a[href*="/status/' + id + '"]') && hasRt(a)) || arts.find(hasRt) || null
   }
 
   async function onPost(job) {
@@ -165,12 +180,12 @@
     // リポスト（引用ポストだけが条件の懸賞ではしない）
     if (job.repost === false) {
       /* skip */
-    } else if (art.querySelector('[data-testid="unretweet"]')) job.log.push('リポスト済み')
+    } else if (find(art, isUnRt)) job.log.push('リポスト済み')
     else {
-      const rt = art.querySelector('[data-testid="retweet"]')
+      const rt = find(art, isRt)
       if (!rt) return fail(job, 'リポストボタンが見つかりません')
       rt.click()
-      const ok = await waitFor(() => document.querySelector('[data-testid="retweetConfirm"]'), 5000)
+      const ok = await waitFor(rtConfirm, 5000)
       if (!ok) return fail(job, 'リポストの確認ボタンが見つかりません')
       await sleep(300 + Math.random() * 300)
       ok.click()
@@ -180,9 +195,9 @@
 
     // いいね
     if (job.like) {
-      if (art.querySelector('[data-testid="unlike"]')) job.log.push('いいね済み')
+      if (find(art, isUnLike)) job.log.push('いいね済み')
       else {
-        const lk = art.querySelector('[data-testid="like"]')
+        const lk = find(art, isLike)
         if (!lk) return fail(job, 'いいねボタンが見つかりません')
         lk.click()
         job.log.push('いいね')
@@ -211,13 +226,13 @@
   }
 
   async function doFollow(job, fb) {
-    if (/-unfollow$/.test(fb.dataset.testid || '')) job.log.push('フォロー済み')
+    if (isFollowing(fb)) job.log.push('フォロー済み')
     else {
       fb.click()
       // フォローするとボタンが「フォロー中」に変わるか、ポスト画面では消える
       const ok = await waitFor(() => {
         const b = followBtn(job.user)
-        return !b || !b.isConnected || /-unfollow$/.test(b.dataset.testid || '')
+        return !b || !b.isConnected || isFollowing(b)
       }, 6000)
       if (!ok) {
         // ポスト画面で確認できなければ、プロフィールで確かめ直す（済んでいれば「フォロー済み」になる）
@@ -240,7 +255,15 @@
     if (loginWall && !loggedIn) parts.push('このブラウザでXにログインしていません')
     else if (loggedIn) parts.push('ログイン済み')
     else parts.push('ログイン状態不明')
-    parts.push('投稿' + q('article') + '・RT' + q('[data-testid="retweet"],[data-testid="unretweet"]') + '・いいね' + q('[data-testid="like"],[data-testid="unlike"]'))
+    parts.push('投稿' + q('article') + '・RT' + buttons().filter((b) => isRt(b) || isUnRt(b)).length + '・いいね' + buttons().filter((b) => isLike(b) || isUnLike(b)).length)
+    const a = document.querySelector('article')
+    if (a) {
+      const ls = buttons(a)
+        .map((b) => (b.getAttribute('aria-label') || b.getAttribute('data-testid') || (b.textContent || '').trim()).slice(0, 14))
+        .filter(Boolean)
+        .slice(0, 8)
+      parts.push('ボタン[' + ls.join('|') + ']')
+    }
     parts.push(location.pathname.slice(0, 40))
     parts.push('v' + VERSION)
     return parts.join(' / ')
