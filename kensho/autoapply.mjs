@@ -88,7 +88,10 @@ async function applyAnswers(frame, set) {
       if (val === '') continue
       // キーが # で始まるときは id 指定、css: で始まるときはセレクタ指定（name 属性のないフォーム用）
       const els = name.startsWith('css:') ? Array.from(document.querySelectorAll(name.slice(4))) : name.startsWith('#') ? Array.from(document.querySelectorAll(`#${CSS.escape(name.slice(1))}`)) : Array.from(document.querySelectorAll(`[name="${CSS.escape(name)}"]`))
-      if (!els.length) continue
+      // 確認ページの hidden 欄（前のページの値の引き継ぎ）は書き換えない（「男」等の文字で上書きすると送信時に弾かれる）
+      const vis = els.filter((e) => e.type !== 'hidden')
+      if (!vis.length) continue
+      els.length = 0; els.push(...vis)
       const el = els[0]
       if (el.tagName === 'SELECT') {
         const opt = Array.from(el.options).find((o) => o.value === val || o.text.trim() === val) || Array.from(el.options).find((o) => o.value && (o.text.includes(val) || o.value.includes(val)))
