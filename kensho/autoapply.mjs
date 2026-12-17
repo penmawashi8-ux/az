@@ -287,7 +287,7 @@ async function clickSubmit(frame) {
         (b) => (b.offsetWidth || b.offsetHeight) && !b.disabled && !ng.test(txt(b)),
       )
       // フォームを JS で送る文字リンク（<a href="javascript:…submit()">質問回答完了</a> 等）も候補にする
-      const jsLinks = Array.from(document.querySelectorAll('a[href^="javascript:" i], a[href="#"], a[onclick]')).filter((a) => (a.offsetWidth || a.offsetHeight) && !ng.test(txt(a)) && (/submit/i.test(`${a.getAttribute('href')} ${a.getAttribute('onclick') || ''}`) || ok.test(txt(a))))
+      const jsLinks = Array.from(document.querySelectorAll('a[href^="javascript:" i], a[href="#"], a[onclick]')).filter((a) => (a.offsetWidth || a.offsetHeight) && !ng.test(txt(a)) && (/submit/i.test(`${a.getAttribute('href')} ${a.getAttribute('onclick') || ''}`) || ok.test(txt(a)) || (next.test(txt(a)) && txt(a).length < 12)))
       jsLinks.sort((x, y) => Number(ok.test(txt(y))) - Number(ok.test(txt(x))))
       const b = btns.find((b) => ok.test(txt(b))) || btns.find((b) => next.test(txt(b))) || btns.find((b) => b.type === 'submit' || b.type === 'image') || jsLinks[0]
       if (!b) return null
