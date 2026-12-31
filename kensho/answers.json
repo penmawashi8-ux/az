@@ -568,5 +568,11 @@
   "koubo_jp_contest_430399": {
     "v": 1,
     "skip": "iナビおおいた：Xのユーザー名（iナビのフォロー）が必須のため自動応募の対象外"
+  },
+  "www_chance_com_present_detail_724831_": {
+    "v": 1,
+    "force": true,
+    "url": "https://www.chilchinbito-hiroba.jp/present/form/?id=1912",
+    "note": "チルチンびと広場 2027年1月のプレゼント（小池葉月さん×miyama.のイヤープレート、3名）。主催者ページの応募フォーム"
   }
 }
