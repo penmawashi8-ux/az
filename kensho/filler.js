@@ -153,7 +153,7 @@
     return ''
   }
   const AGE_Q = /年齢|年代|age/i
-  const JOB_Q = /職業|ご職業|occupation|job/i
+  const JOB_Q = /職業|ご職業|occupation|profession|job/i
   // 職業はユーザー指定で「会社員」（選択肢になければ近いもの→その他）
   const JOB_PICK_RE = /^(会社員|正社員|会社勤め|給与所得者|社員)/
   // 「1.会社員」「A) 会社員」のような番号付きの選択肢にも対応
@@ -241,7 +241,7 @@
       if (o) { setVal(el, o.value); n++ } else if (isReq(el)) el.setAttribute('data-kensho-unknown', '1')
       return
     }
-    if (PERSONAL_Q.test(head) && !isReq(el)) return
+    if (PERSONAL_Q.test(head) && !isReq(el) && !(el instanceof HTMLSelectElement && JOB_Q.test(head))) return // 職業はいつも「会社員」でよい（ユーザー指定）
     if (el instanceof HTMLSelectElement && GENDER_Q.test(head) && !/子/.test(head)) {
       const g = (P.gender || '').replace(/性$/, '')
       const o = g && Array.from(el.options).find((o) => o.value && clean(o.text).startsWith(g))
