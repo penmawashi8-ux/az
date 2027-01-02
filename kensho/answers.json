@@ -574,5 +574,29 @@
     "force": true,
     "url": "https://www.chilchinbito-hiroba.jp/present/form/?id=1912",
     "note": "チルチンびと広場 2027年1月のプレゼント（小池葉月さん×miyama.のイヤープレート、3名）。主催者ページの応募フォーム"
+  },
+  "www_chance_com_present_detail_724768_": {
+    "v": 1,
+    "force": true,
+    "url": "https://form.bunshun.jp/webapp/wish/org/showEnquete.do?enqueteid=826&clientid=11761&databaseid=jkr",
+    "note": "CREA贈りもの大賞2027 投票（抽選10名）。文藝春秋の応募フォーム",
+    "set": {
+      "singleAnswer(ANSWER0-1)": "{sei}",
+      "singleAnswer(ANSWER0-2)": "{mei}",
+      "singleAnswer(ANSWER1-1)": "{seiKata}",
+      "singleAnswer(ANSWER1-2)": "{meiKata}",
+      "singleAnswer(ANSWER2-1)": "{zip3}",
+      "singleAnswer(ANSWER2-2)": "{zip4}",
+      "singleAnswer(ANSWER3-PREF)": "{pref}",
+      "singleAnswer(ANSWER3)": "{cityAddr}{bldg}",
+      "singleAnswer(ANSWER4-1)": "{tel1}",
+      "singleAnswer(ANSWER4-2)": "{tel2}",
+      "singleAnswer(ANSWER4-3)": "{tel3}",
+      "singleAnswer(ANSWER5)": "{email}",
+      "singleAnswer(ANSWER6)": "{age}",
+      "singleAnswer(ANSWER8)": "{job}",
+      "multiAnswer(ANSWER9)": "とらやの御代の春 白",
+      "multiAnswer(ANSWER10)": "ホースアンドザサンのクッキー缶"
+    }
   }
 }
